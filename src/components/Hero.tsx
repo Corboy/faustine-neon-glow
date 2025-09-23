@@ -45,7 +45,7 @@ const Hero = () => {
     <section className="min-h-screen flex items-center justify-center pt-20">
       <div className="container mx-auto px-6 text-center">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
             Hi, I'm{' '}
             <span className="text-gradient">Faustine Fransinci</span>
             <br />
@@ -53,6 +53,10 @@ const Hero = () => {
               — <span className="text-primary typing-cursor">{displayText}</span>
             </span>
           </h1>
+          
+          <h2 className="text-lg md:text-xl font-semibold text-muted-foreground mb-6">
+            Faustine Fransinci | Creative Professional
+          </h2>
           
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Creative professional specializing in graphic design, motion graphics, 
@@ -68,10 +72,10 @@ const Hero = () => {
               Hire Me
             </a>
             <a
-              href="#services"
+              href="#portfolio"
               className="btn-secondary inline-block"
             >
-              View Pricing
+              See Portfolio
             </a>
           </div>
         </div>

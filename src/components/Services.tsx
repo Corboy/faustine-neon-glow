@@ -1,9 +1,11 @@
-import { Check } from 'lucide-react';
+import { Check, Palette, Play, Camera, Code } from 'lucide-react';
 
 const Services = () => {
   const services = [
     {
       category: 'Logo Design',
+      icon: <Palette className="w-6 h-6" />,
+      color: 'text-green-500',
       plans: [
         {
           name: 'Starter',
@@ -30,6 +32,8 @@ const Services = () => {
     },
     {
       category: 'Logo Animation',
+      icon: <Play className="w-6 h-6" />,
+      color: 'text-blue-500',
       plans: [
         {
           name: 'Basic',
@@ -51,6 +55,8 @@ const Services = () => {
     },
     {
       category: 'Color Grading',
+      icon: <Camera className="w-6 h-6" />,
+      color: 'text-purple-500',
       plans: [
         {
           name: 'Basic',
@@ -72,6 +78,8 @@ const Services = () => {
     },
     {
       category: 'Other Services',
+      icon: <Code className="w-6 h-6" />,
+      color: 'text-teal-500',
       plans: [
         {
           name: 'Livestreaming',
@@ -107,16 +115,21 @@ const Services = () => {
         <div className="space-y-16">
           {services.map((service, index) => (
             <div key={index} className="max-w-7xl mx-auto">
-              <h3 className="text-2xl font-bold text-center mb-8 text-primary">
-                {service.category}
-              </h3>
+              <div className="flex items-center justify-center gap-3 mb-8">
+                <div className={`${service.color} hover:scale-110 transition-transform duration-300`}>
+                  {service.icon}
+                </div>
+                <h3 className="text-2xl font-bold text-primary">
+                  {service.category}
+                </h3>
+              </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {service.plans.map((plan, planIndex) => (
                   <div
                     key={planIndex}
-                    className={`card-spotify relative ${
-                      plan.popular ? 'ring-2 ring-primary' : ''
+                    className={`card-spotify relative hover:scale-105 transition-all duration-300 hover:shadow-2xl ${
+                      plan.popular ? 'ring-2 ring-primary shadow-primary/20' : 'hover:shadow-lg'
                     }`}
                   >
                     {plan.popular && (
@@ -145,10 +158,16 @@ const Services = () => {
                     </ul>
 
                     <button 
-                      className={`w-full py-3 rounded-lg font-semibold transition-all duration-300 ${
+                      className={`w-full py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 ${
                         plan.popular
-                          ? 'bg-primary text-primary-foreground hover:scale-105'
-                          : 'border border-primary text-primary hover:bg-primary hover:text-primary-foreground'
+                          ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                          : service.category === 'Logo Design'
+                          ? 'border border-green-500 text-green-500 hover:bg-green-500 hover:text-background'
+                          : service.category === 'Logo Animation'
+                          ? 'border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-background'
+                          : service.category === 'Color Grading'
+                          ? 'border border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-background'
+                          : 'border border-teal-500 text-teal-500 hover:bg-teal-500 hover:text-background'
                       }`}
                     >
                       Choose Plan

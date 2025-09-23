@@ -1,4 +1,5 @@
 import { Phone, Mail, MessageCircle } from 'lucide-react';
+import ContactForm from './ContactForm';
 
 const Contact = () => {
   const contactMethods = [
@@ -31,7 +32,7 @@ const Contact = () => {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Let's Work <span className="text-gradient">Together</span>
+              Start Your Project <span className="text-gradient">Today</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Ready to bring your creative vision to life? Get in touch and let's discuss your project
@@ -59,28 +60,32 @@ const Contact = () => {
             ))}
           </div>
 
-          <div className="card-spotify text-center">
-            <h3 className="text-xl font-semibold mb-4">Ready to Start Your Project?</h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Whether you need a complete brand identity, stunning motion graphics, professional color grading, 
-              or a modern website, I'm here to help bring your vision to life with creativity and precision.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="mailto:faustinefransinci@gmail.com"
-                className="btn-primary"
-              >
-                Send Message
-              </a>
-              <a
-                href="https://wa.me/255752753116"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
-              >
-                WhatsApp Chat
-              </a>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="card-spotify text-center">
+              <h3 className="text-xl font-semibold mb-4">Ready to Start Your Project?</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Whether you need a complete brand identity, stunning motion graphics, professional color grading, 
+                or a modern website, I'm here to help bring your vision to life with creativity and precision.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="mailto:faustinefransinci@gmail.com"
+                  className="btn-primary"
+                >
+                  Send Message
+                </a>
+                <a
+                  href="https://wa.me/255752753116"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  WhatsApp Chat
+                </a>
+              </div>
             </div>
+
+            <ContactForm />
           </div>
         </div>
       </div>
