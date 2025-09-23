@@ -2,41 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Spotify-inspired dark design system. All colors MUST be HSL. */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Spotify Dark Theme */
+    --background: 0 0% 7%; /* #121212 */
+    --foreground: 0 0% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 10%; /* Slightly lighter dark */
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Spotify Green Primary */
+    --primary: 141 73% 42%; /* #1DB954 */
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Orange Secondary */
+    --secondary: 24 100% 50%; /* Orange accent */
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 141 73% 42%; /* Spotify green */
+    --accent-foreground: 0 0% 0%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 141 73% 42%;
 
-    --radius: 0.5rem;
+    --radius: 12px; /* Rounded Spotify style */
+
+    /* Custom design tokens */
+    --spotify-green: 141 73% 42%;
+    --spotify-orange: 24 100% 50%;
+    --card-hover: 0 0% 12%;
+    --text-dim: 0 0% 65%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--spotify-green)), hsl(var(--spotify-orange)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(0 0% 8%));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 20px hsla(0, 0%, 0%, 0.3);
+    --shadow-glow: 0 0 30px hsla(var(--spotify-green), 0.3);
 
     --sidebar-background: 0 0% 98%;
 
@@ -101,5 +116,51 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
+}
+
+/* Custom components and animations */
+@layer components {
+  .card-spotify {
+    @apply bg-card rounded-[var(--radius)] p-6 shadow-[var(--shadow-card)] border border-border 
+           hover:bg-[hsl(var(--card-hover))] transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold
+           hover:scale-105 hover:shadow-[var(--shadow-glow)] transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold
+           hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+  }
+  
+  .text-gradient {
+    @apply bg-[var(--gradient-primary)] bg-clip-text text-transparent;
+  }
+  
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-colors duration-200
+           relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 
+           after:bg-primary after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  .typing-cursor::after {
+    content: '|';
+    @apply animate-pulse text-primary;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px hsla(var(--spotify-green), 0.3); }
+  50% { box-shadow: 0 0 40px hsla(var(--spotify-green), 0.6); }
 }
