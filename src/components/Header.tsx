@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,16 +17,19 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Contact', href: '#contact' },
+    { name: t('nav.about'), href: '#about' },
+    { name: t('nav.services'), href: '#services' },
+    { name: t('nav.portfolio'), href: '#portfolio' },
+    { name: t('nav.testimonials'), href: '#testimonials' },
+    { name: t('nav.contact'), href: '#contact' },
   ];
 
   return (
     <header 
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-border' : 'bg-transparent'
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-background/90 backdrop-blur-md border-b border-primary/20 shadow-lg shadow-primary/5 transform scale-[0.98]' 
+          : 'bg-transparent scale-100'
       }`}
     >
       <div className="container mx-auto px-6 py-4">
@@ -41,15 +47,18 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
+            {navLinks.map((link, index) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="nav-link py-2"
+                className="nav-link py-2 group relative"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
                 {link.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
+            <LanguageSwitcher />
           </nav>
 
           {/* Mobile Menu Button */}
@@ -63,17 +72,21 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4">
-            {navLinks.map((link) => (
+          <nav className="md:hidden mt-4 pb-4 border-t border-border pt-4 animate-slide-in-right">
+            {navLinks.map((link, index) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="block py-3 text-muted-foreground hover:text-foreground transition-colors"
+                className="block py-3 text-muted-foreground hover:text-foreground transition-all duration-300 hover:translate-x-2"
                 onClick={() => setIsMobileMenuOpen(false)}
+                style={{ animationDelay: `${index * 100}ms` }}
               >
                 {link.name}
               </a>
             ))}
+            <div className="mt-4 pt-4 border-t border-border">
+              <LanguageSwitcher />
+            </div>
           </nav>
         )}
       </div>

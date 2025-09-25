@@ -1,9 +1,15 @@
 import { useState, useEffect } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Hero = () => {
   const [currentRole, setCurrentRole] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
+  const { t } = useLanguage();
+  const { elementRef, isVisible } = useScrollAnimation();
 
   const roles = [
     'Graphic Designer',
@@ -52,10 +58,15 @@ const Hero = () => {
       <div className="absolute bottom-1/4 left-1/4 w-16 h-16 bg-destructive/5 rounded-full parallax-float hidden lg:block" style={{ animationDelay: '4s' }}></div>
       <div className="absolute top-1/2 right-1/4 w-20 h-20 bg-accent/5 rotate-45 parallax-float hidden lg:block" style={{ animationDelay: '6s' }}></div>
 
-      <div className="container mx-auto px-6 text-center relative z-10">
+      <div 
+        ref={elementRef}
+        className={`container mx-auto px-6 text-center relative z-10 transition-all duration-1000 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="max-w-4xl mx-auto slide-in-up">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            Hi, I'm{' '}
+            {t('hero.title')}{' '}
             <span className="text-gradient bg-clip-text text-transparent">Faustine Fransinci</span>
             <br />
             <span className="text-2xl md:text-4xl lg:text-5xl text-muted-foreground">
@@ -64,29 +75,35 @@ const Hero = () => {
           </h1>
           
           <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-8 tracking-wide">
-            Faustine Fransinci | Creative Professional
+            {t('hero.subtitle')}
           </h2>
           
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
-            Creative professional specializing in graphic design, motion graphics, 
-            color grading, livestream engineering, and web development. 
-            Bringing your vision to life with cutting-edge creativity and innovation.
+            {t('hero.description')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <a
-              href="#contact"
-              className="btn-primary inline-block transform hover:scale-110 hover:shadow-[var(--shadow-red-glow)] transition-all duration-300"
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+            <Button 
+              size="lg" 
+              className="text-lg px-8 py-4 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary/25"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Hire Me
-            </a>
-            <a
-              href="#portfolio"
-              className="btn-secondary inline-block transform hover:scale-110 transition-all duration-300"
+              {t('hero.hire')}
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="text-lg px-8 py-4 rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 transform hover:scale-105 transition-all duration-300"
+              onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              See Portfolio
-            </a>
+              {t('hero.portfolio')}
+            </Button>
           </div>
+        </div>
+        
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <ChevronDown className="w-8 h-8 text-muted-foreground" />
         </div>
 
         {/* Advanced floating elements with glow effects */}
