@@ -58,33 +58,50 @@ const Portfolio = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <div
               key={project.id}
-              className="group relative overflow-hidden rounded-[var(--radius)] bg-card hover:scale-105 transition-all duration-300 cursor-pointer"
+              className="group relative overflow-hidden rounded-[var(--radius)] bg-card hover:scale-105 transition-all duration-500 cursor-pointer slide-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="aspect-video overflow-hidden">
+              <div className="aspect-video overflow-hidden relative">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:brightness-110"
                 />
+                
+                {/* Play icon for animation/video projects */}
+                {(project.category === 'Animation' || project.category === 'Livestream') && (
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="w-16 h-16 bg-primary/80 rounded-full flex items-center justify-center backdrop-blur-sm">
+                      <div className="w-0 h-0 border-l-[10px] border-l-primary-foreground border-y-[6px] border-y-transparent ml-1"></div>
+                    </div>
+                  </div>
+                )}
               </div>
               
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {/* Enhanced overlay with better gradients */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300">
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-2">
+                  <h3 className="text-xl font-bold text-foreground mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                     {project.title}
                   </h3>
-                  <p className="text-primary font-medium">
+                  <p className="text-primary font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
                     {project.category}
                   </p>
+                  <div className="w-12 h-1 bg-primary mt-3 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 delay-150"></div>
                 </div>
               </div>
 
-              {/* Glow effect */}
-              <div className="absolute inset-0 rounded-[var(--radius)] ring-0 group-hover:ring-2 group-hover:ring-primary/50 transition-all duration-300"></div>
+              {/* Enhanced glow effect with color variations */}
+              <div className={`absolute inset-0 rounded-[var(--radius)] ring-0 group-hover:ring-2 transition-all duration-300 ${
+                project.category === 'Logo Design' ? 'group-hover:ring-green-500/50 group-hover:shadow-lg group-hover:shadow-green-500/20' :
+                project.category === 'Animation' ? 'group-hover:ring-blue-500/50 group-hover:shadow-lg group-hover:shadow-blue-500/20' :
+                project.category === 'Color Grading' ? 'group-hover:ring-purple-500/50 group-hover:shadow-lg group-hover:shadow-purple-500/20' :
+                project.category === 'Web Development' ? 'group-hover:ring-teal-500/50 group-hover:shadow-lg group-hover:shadow-teal-500/20' :
+                'group-hover:ring-primary/50 group-hover:shadow-lg group-hover:shadow-primary/20'
+              }`}></div>
             </div>
           ))}
         </div>

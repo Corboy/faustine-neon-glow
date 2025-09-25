@@ -6,13 +6,15 @@ import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
+import ParticleBackground from '@/components/ParticleBackground';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
       <LoadingScreen />
+      <ParticleBackground />
       <Header />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Services />
