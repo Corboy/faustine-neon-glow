@@ -1,6 +1,7 @@
-import { Check, Palette, Play, Camera, Code, Image, MessageCircle } from 'lucide-react';
+import { Check, Palette, Play, Camera, Code, Image, MessageCircle, Info } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const Services = () => {
   const { t } = useLanguage();
@@ -116,13 +117,14 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-20 relative overflow-hidden">
-      <div 
-        ref={elementRef}
-        className={`container mx-auto px-6 transition-all duration-1000 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}
-      >
+    <TooltipProvider>
+      <section id="services" className="py-20 relative overflow-hidden">
+        <div 
+          ref={elementRef}
+          className={`container mx-auto px-6 transition-all duration-1000 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             {t('services.title')}
@@ -163,7 +165,27 @@ const Services = () => {
                     )}
                     
                     <div className="text-center mb-6">
-                      <h4 className="text-xl font-semibold mb-2">{plan.name}</h4>
+                      <div className="flex items-center justify-center gap-2 mb-2">
+                        <h4 className="text-xl font-semibold">{plan.name}</h4>
+                        <Tooltip>
+                          <TooltipTrigger>
+                            <Info className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <div className="max-w-xs">
+                              <p className="font-semibold mb-2">{plan.name} Package Details:</p>
+                              <ul className="text-sm space-y-1">
+                                {plan.features.map((feature, i) => (
+                                  <li key={i}>• {feature}</li>
+                                ))}
+                              </ul>
+                              <p className="text-xs mt-2 text-muted-foreground">
+                                Perfect for {service.category.toLowerCase()} projects
+                              </p>
+                            </div>
+                          </TooltipContent>
+                        </Tooltip>
+                      </div>
                       <div className="text-3xl font-bold text-primary">
                         {plan.price}
                         <span className="text-sm text-muted-foreground font-normal"> TSH</span>
@@ -193,7 +215,7 @@ const Services = () => {
                             : 'border border-teal-500 text-teal-500 hover:bg-teal-500 hover:text-background'
                         }`}
                       >
-                        Choose Plan
+                        {plan.popular ? 'Get Started' : 'Book Now'}
                       </button>
                       <button
                         onClick={handleWhatsApp}
@@ -215,6 +237,7 @@ const Services = () => {
         <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-accent/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
       </div>
     </section>
+    </TooltipProvider>
   );
 };
 

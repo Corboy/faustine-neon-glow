@@ -1,11 +1,19 @@
+import { useState } from 'react';
 import portfolioLogo from '@/assets/portfolio-logo.jpg';
 import portfolioPoster from '@/assets/portfolio-poster.jpg';
 import portfolioColor from '@/assets/portfolio-color.jpg';
 import portfolioAnimation from '@/assets/portfolio-animation.jpg';
 import portfolioWebsite from '@/assets/portfolio-website.jpg';
 import portfolioLivestream from '@/assets/portfolio-livestream.jpg';
+import PortfolioFilter from './PortfolioFilter';
+import PortfolioLightbox from './PortfolioLightbox';
+import CTASection from './CTASection';
 
 const Portfolio = () => {
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
   const projects = [
     {
       id: 1,
@@ -45,6 +53,17 @@ const Portfolio = () => {
     },
   ];
 
+  const categories = ['All', 'Logo Design', 'Graphic Design', 'Color Grading', 'Animation', 'Web Development', 'Livestream'];
+  
+  const filteredProjects = activeCategory === 'All' 
+    ? projects 
+    : projects.filter(project => project.category === activeCategory);
+
+  const openLightbox = (index: number) => {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  };
+
   return (
     <section id="portfolio" className="py-20">
       <div className="container mx-auto px-6">
@@ -52,17 +71,24 @@ const Portfolio = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Featured <span className="text-gradient">Portfolio</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-readable">
             A showcase of creative projects across different disciplines
           </p>
         </div>
 
+        <PortfolioFilter 
+          categories={categories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+        />
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <div
               key={project.id}
               className="group relative overflow-hidden rounded-[var(--radius)] bg-card hover:scale-105 transition-all duration-500 cursor-pointer slide-in-up"
               style={{ animationDelay: `${index * 0.1}s` }}
+              onClick={() => openLightbox(index)}
             >
               <div className="aspect-video overflow-hidden relative">
                 <img
@@ -105,6 +131,18 @@ const Portfolio = () => {
             </div>
           ))}
         </div>
+
+        <CTASection 
+          title="Ready to Start Your Next Project?"
+          subtitle="Let's work together to bring your creative vision to life with professional design and development services."
+        />
+
+        <PortfolioLightbox 
+          projects={filteredProjects}
+          currentIndex={lightboxIndex}
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+        />
       </div>
     </section>
   );

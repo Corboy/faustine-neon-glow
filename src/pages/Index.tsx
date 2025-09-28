@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
 import ParticleBackground from '@/components/ParticleBackground';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import Blog from '@/components/Blog';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
 const Index = () => {
@@ -21,10 +22,11 @@ const Index = () => {
         <main className="relative z-10">
           <Hero />
           <About />
-          <Services />
-          <Portfolio />
-          <Testimonials />
-          <Contact />
+      <Services />
+      <Portfolio />
+      <Testimonials />
+      <Blog />
+      <Contact />
         </main>
         <Footer />
         <FloatingWhatsApp />

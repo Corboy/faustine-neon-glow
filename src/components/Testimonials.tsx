@@ -1,6 +1,7 @@
 import { Star, Quote } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import CTASection from './CTASection';
 
 const Testimonials = () => {
   const { t } = useLanguage();
@@ -89,6 +90,11 @@ const Testimonials = () => {
             </div>
           ))}
         </div>
+
+        <CTASection 
+          title="Join Our Satisfied Clients"
+          subtitle="Ready to experience exceptional creative services? Let's discuss your project and bring your vision to life."
+        />
 
         {/* Background decoration */}
         <div className="absolute top-1/2 left-1/4 w-32 h-32 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
