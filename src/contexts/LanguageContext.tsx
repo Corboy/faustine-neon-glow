@@ -34,6 +34,7 @@ const translations = {
     'services.livestream': 'Livestreaming',
     'services.web': 'Website Development',
     'services.hosting': 'Hosting & Email',
+    'services.poster': 'Poster Design',
     
     // Portfolio
     'portfolio.title': 'Featured Work',
@@ -83,6 +84,7 @@ const translations = {
     'services.livestream': 'Mtiririko wa Moja kwa Moja',
     'services.web': 'Ukuzaji wa Tovuti',
     'services.hosting': 'Upangishaji na Barua pepe',
+    'services.poster': 'Muundo wa Poster',
     
     // Portfolio
     'portfolio.title': 'Kazi Kuu',

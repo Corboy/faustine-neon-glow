@@ -1,6 +1,15 @@
-import { Check, Palette, Play, Camera, Code } from 'lucide-react';
+import { Check, Palette, Play, Camera, Code, Image, MessageCircle } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Services = () => {
+  const { t } = useLanguage();
+  const { elementRef, isVisible } = useScrollAnimation();
+
+  const handleWhatsApp = () => {
+    window.open('https://wa.me/255757123456?text=Hello%20Faustine%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20you.', '_blank');
+  };
+
   const services = [
     {
       category: 'Logo Design',
@@ -95,21 +104,33 @@ const Services = () => {
           name: 'Hosting & Email',
           price: '100k',
           features: ['Domain setup', 'Business email', 'SSL certificate', 'Monthly maintenance']
+        },
+        {
+          name: 'Poster Design',
+          price: '30k',
+          features: ['Custom poster design', 'High-resolution output', 'Print-ready files', '48hr delivery'],
+          popular: false
         }
       ]
     }
   ];
 
   return (
-    <section id="services" className="py-20">
-      <div className="container mx-auto px-6">
+    <section id="services" className="py-20 relative overflow-hidden">
+      <div 
+        ref={elementRef}
+        className={`container mx-auto px-6 transition-all duration-1000 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Services & <span className="text-gradient">Pricing</span>
+            {t('services.title')}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Professional creative services with transparent pricing and clear deliverables
           </p>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mt-4"></div>
         </div>
 
         <div className="space-y-16">
@@ -128,9 +149,10 @@ const Services = () => {
                 {service.plans.map((plan, planIndex) => (
                   <div
                     key={planIndex}
-                    className={`card-spotify relative hover:scale-105 transition-all duration-300 hover:shadow-2xl ${
-                      plan.popular ? 'ring-2 ring-primary shadow-primary/20' : 'hover:shadow-lg'
-                    }`}
+                    className={`card-spotify relative hover:scale-105 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 ${
+                      plan.popular ? 'ring-2 ring-primary shadow-primary/20 animate-pulse' : 'hover:shadow-lg'
+                    } ${isVisible ? 'animate-fade-in' : ''}`}
+                    style={{ animationDelay: `${planIndex * 150}ms` }}
                   >
                     {plan.popular && (
                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
@@ -157,27 +179,40 @@ const Services = () => {
                       ))}
                     </ul>
 
-                    <button 
-                      className={`w-full py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 ${
-                        plan.popular
-                          ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                          : service.category === 'Logo Design'
-                          ? 'border border-green-500 text-green-500 hover:bg-green-500 hover:text-background'
-                          : service.category === 'Logo Animation'
-                          ? 'border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-background'
-                          : service.category === 'Color Grading'
-                          ? 'border border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-background'
-                          : 'border border-teal-500 text-teal-500 hover:bg-teal-500 hover:text-background'
-                      }`}
-                    >
-                      Choose Plan
-                    </button>
+                    <div className="flex gap-2">
+                      <button 
+                        className={`flex-1 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 ${
+                          plan.popular
+                            ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                            : service.category === 'Logo Design'
+                            ? 'border border-green-500 text-green-500 hover:bg-green-500 hover:text-background'
+                            : service.category === 'Logo Animation'
+                            ? 'border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-background'
+                            : service.category === 'Color Grading'
+                            ? 'border border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-background'
+                            : 'border border-teal-500 text-teal-500 hover:bg-teal-500 hover:text-background'
+                        }`}
+                      >
+                        Choose Plan
+                      </button>
+                      <button
+                        onClick={handleWhatsApp}
+                        className="py-3 px-4 rounded-lg border border-green-500 text-green-500 hover:bg-green-500 hover:text-background transition-all duration-300 hover:scale-105"
+                        title="Contact via WhatsApp"
+                      >
+                        <MessageCircle className="w-5 h-5" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           ))}
         </div>
+        
+        {/* Background decoration */}
+        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-accent/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
       </div>
     </section>
   );

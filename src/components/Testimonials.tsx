@@ -12,28 +12,28 @@ const Testimonials = () => {
       role: 'CEO, TechStart',
       content: 'Faustine delivered exceptional logo design and branding. The attention to detail and creative vision exceeded our expectations.',
       rating: 5,
-      image: '/placeholder.svg'
+      image: '/src/assets/profile-faustine.jpg'
     },
     {
       name: 'Michael Chen',
       role: 'Marketing Director',
       content: 'Outstanding color grading work on our promotional videos. The visual transformation was remarkable and boosted our engagement.',
       rating: 5,
-      image: '/placeholder.svg'
+      image: '/src/assets/profile-faustine.jpg'
     },
     {
       name: 'Amina Hassan',
       role: 'Content Creator',
       content: 'Professional livestream setup and ongoing support. My streams look amazing and run smoothly thanks to Faustine\'s expertise.',
       rating: 5,
-      image: '/placeholder.svg'
+      image: '/src/assets/profile-faustine.jpg'
     },
     {
       name: 'David Wilson',
       role: 'Restaurant Owner',
       content: 'Beautiful website development with perfect responsive design. Our online presence has significantly improved our business.',
       rating: 5,
-      image: '/placeholder.svg'
+      image: '/src/assets/profile-faustine.jpg'
     }
   ];
 

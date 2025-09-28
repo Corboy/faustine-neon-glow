@@ -250,6 +250,7 @@
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 /* Smooth scroll animations */
@@ -304,4 +305,35 @@ html {
 .nav-link:hover {
   color: hsl(var(--primary));
   transform: translateY(-1px);
+}
+
+.smooth-scroll {
+  transition: all 0.7s ease-in-out;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #25d366;
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  animation: whatsapp-pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+}
+
+@keyframes whatsapp-pulse {
+  0%, 100% { 
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  }
+  50% { 
+    box-shadow: 0 4px 30px rgba(37, 211, 102, 0.8);
+  }
 }

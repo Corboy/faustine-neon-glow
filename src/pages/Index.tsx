@@ -8,6 +8,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
 import ParticleBackground from '@/components/ParticleBackground';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
 const Index = () => {
@@ -26,6 +27,7 @@ const Index = () => {
           <Contact />
         </main>
         <Footer />
+        <FloatingWhatsApp />
       </div>
     </LanguageProvider>
   );
