@@ -76,9 +76,14 @@ const Hero = () => {
             — <span className="text-primary typing-cursor">{displayText}</span>
           </div>
           
-          <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-8 tracking-wide">
+          <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-4 tracking-wide">
             {t('hero.subtitle')}
           </h2>
+          
+          {/* Global tagline */}
+          <div className="text-lg md:text-xl text-muted-foreground/80 mb-8 font-medium max-w-3xl mx-auto">
+            Helping brands stand out worldwide through design & technology
+          </div>
           
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
             {t('hero.description')}
@@ -86,15 +91,15 @@ const Hero = () => {
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
             <MagneticButton 
-              className="text-lg px-8 py-4 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary/25"
-              strength={0.4}
+              className="text-xl px-12 py-6 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transform hover:scale-110 transition-all duration-500 shadow-2xl hover:shadow-3xl hover:shadow-primary/30 font-bold uppercase tracking-wide"
+              strength={0.5}
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               {t('hero.hire')}
             </MagneticButton>
             <MagneticButton 
-              className="text-lg px-8 py-4 rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 transform hover:scale-105 transition-all duration-300"
-              strength={0.3}
+              className="text-xl px-12 py-6 rounded-full border-3 border-primary/50 hover:border-primary hover:bg-primary/20 transform hover:scale-110 transition-all duration-500 shadow-lg hover:shadow-2xl hover:shadow-primary/20 font-bold uppercase tracking-wide backdrop-blur-sm"
+              strength={0.4}
               onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
             >
               {t('hero.portfolio')}

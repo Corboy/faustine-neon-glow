@@ -1,11 +1,15 @@
-import { Mail, Phone, MapPin, MessageCircle, Send } from 'lucide-react';
+import { useState } from 'react';
+import { Phone, Mail, MessageCircle, Send, MapPin, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import ContactForm from './ContactForm';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import ContactForm from '@/components/ContactForm';
+import { toast } from '@/hooks/use-toast';
 
 const Contact = () => {
   const { t } = useLanguage();
   const { elementRef, isVisible } = useScrollAnimation();
+  const [showConfirmation, setShowConfirmation] = useState(false);
 
   const handleWhatsApp = () => {
     window.open('https://wa.me/255757123456?text=Hello%20Faustine%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20you.', '_blank');
@@ -13,6 +17,15 @@ const Contact = () => {
 
   const handleEmail = () => {
     window.location.href = 'mailto:faustine@example.com?subject=Project Inquiry&body=Hello Faustine, I would like to discuss a project with you.';
+  };
+
+  const handleFormSubmit = () => {
+    setShowConfirmation(true);
+    toast({
+      title: "Message Sent Successfully!",
+      description: "Thanks for reaching out. I'll reply within 24 hours.",
+    });
+    setTimeout(() => setShowConfirmation(false), 5000);
   };
 
   return (
@@ -27,92 +40,103 @@ const Contact = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             {t('contact.title')}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-readable">
-            Ready to bring your creative vision to life? Let's discuss your project and make it happen.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Ready to bring your creative vision to life? Let's discuss your project and create something amazing together.
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mt-4"></div>
         </div>
 
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div className="card-spotify text-center group hover:scale-105 transition-all duration-300">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4 group-hover:bg-primary/20 transition-colors duration-300">
-                <Phone className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Phone</h3>
-              <p className="text-primary font-medium mb-2">+255 757 123 456</p>
-              <p className="text-sm text-muted-foreground">Call for immediate assistance</p>
-            </div>
-
-            <div className="card-spotify text-center group hover:scale-105 transition-all duration-300">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4 group-hover:bg-primary/20 transition-colors duration-300">
-                <Mail className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Email</h3>
-              <p className="text-primary font-medium mb-2">faustine@example.com</p>
-              <p className="text-sm text-muted-foreground">Send a detailed message</p>
-            </div>
-
-            <div className="card-spotify text-center group hover:scale-105 transition-all duration-300 cursor-pointer" onClick={handleWhatsApp}>
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-500/10 rounded-full mb-4 group-hover:bg-green-500/20 transition-colors duration-300">
-                <MessageCircle className="w-6 h-6 text-green-500" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">WhatsApp</h3>
-              <p className="text-green-500 font-medium mb-2">Chat on WhatsApp</p>
-              <p className="text-sm text-muted-foreground">Quick chat and file sharing</p>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            <div className="card-spotify text-center">
-              <h3 className="text-xl font-semibold mb-4">Ready to Start Your Project?</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed text-readable">
-                Whether you need a complete brand identity, stunning motion graphics, professional color grading, 
-                or a modern website, I'm here to help bring your vision to life with creativity and precision.
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          {/* Contact Information */}
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold mb-6">Get in Touch</h3>
+              <p className="text-muted-foreground mb-8 leading-relaxed">
+                Whether you need a stunning logo, professional color grading, or a complete web solution, 
+                I'm here to help transform your ideas into reality.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <button
-                  onClick={handleEmail}
-                  className="btn-primary flex items-center justify-center gap-2"
-                >
-                  <Send className="w-4 h-4" />
-                  Send Message
-                </button>
-                <button
-                  onClick={handleWhatsApp}
-                  className="btn-secondary flex items-center justify-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp Chat
-                </button>
+            </div>
+
+            <div className="space-y-6">
+              {/* Phone */}
+              <div className="flex items-center space-x-4 p-4 card-spotify hover:scale-105 transition-transform duration-300">
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                  <Phone className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-semibold">Call Me</h4>
+                  <p className="text-muted-foreground">+255 757 123 456</p>
+                </div>
+              </div>
+
+              {/* Email */}
+              <div 
+                className="flex items-center space-x-4 p-4 card-spotify hover:scale-105 transition-transform duration-300 cursor-pointer"
+                onClick={handleEmail}
+              >
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                  <Mail className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-semibold">Email Me</h4>
+                  <p className="text-muted-foreground">faustine@example.com</p>
+                </div>
+              </div>
+
+              {/* WhatsApp */}
+              <div 
+                className="flex items-center space-x-4 p-4 card-spotify hover:scale-105 transition-transform duration-300 cursor-pointer"
+                onClick={handleWhatsApp}
+              >
+                <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center">
+                  <MessageCircle className="w-5 h-5 text-green-500" />
+                </div>
+                <div>
+                  <h4 className="font-semibold">WhatsApp</h4>
+                  <p className="text-muted-foreground">Quick response guaranteed</p>
+                </div>
               </div>
             </div>
-
-            <ContactForm />
           </div>
 
-          {/* Google Maps Embed */}
-          <div className="mt-16 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8">Find Me in Dar es Salaam</h3>
-            <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63371.80598900344!2d39.20891604999999!3d-6.8160720500000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4c73323e5515%3A0x70c9c4a57b857847!2sDar%20es%20Salaam%2C%20Tanzania!5e0!3m2!1sen!2s!4v1234567890"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="grayscale hover:grayscale-0 transition-all duration-500"
-              ></iframe>
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent to-background/10"></div>
-            </div>
+          {/* Contact Form */}
+          <div className="space-y-6">
+            {showConfirmation && (
+              <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg flex items-center gap-3 mb-6">
+                <Check className="w-5 h-5 text-green-500" />
+                <div>
+                  <p className="text-green-400 font-semibold">Message sent successfully!</p>
+                  <p className="text-sm text-green-400/80">Thanks for reaching out. I'll reply within 24 hours.</p>
+                </div>
+              </div>
+            )}
+            <ContactForm onSubmit={handleFormSubmit} />
           </div>
-
-          {/* Background decoration */}
-          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-accent/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
         </div>
+
+        {/* Google Maps Embed */}
+        <div className="mt-16">
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-bold mb-2">Find Me Here</h3>
+            <p className="text-muted-foreground">Located in the heart of Dar es Salaam, Tanzania</p>
+          </div>
+          <div className="relative rounded-lg overflow-hidden shadow-2xl">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.7989754345503!2d39.20644!3d-6.7924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4b9f6b9a9f9f%3A0x1c8b7a1b1b1b1b1b!2sDar%20es%20Salaam%2C%20Tanzania!5e0!3m2!1sen!2sus!4v1234567890"
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="rounded-lg"
+            />
+          </div>
+        </div>
+
+        {/* Background decoration */}
+        <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-accent/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
       </div>
     </section>
   );

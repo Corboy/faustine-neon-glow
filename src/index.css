@@ -353,6 +353,19 @@ input, textarea, select, button, a {
   transform: translateY(-1px);
 }
 
+/* Enhanced button styles */
+.border-3 {
+  border-width: 3px;
+}
+
+/* Text clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .smooth-scroll {
   transition: all 0.7s ease-in-out;
 }

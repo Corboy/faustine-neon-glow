@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 
-const ContactForm = () => {
+interface ContactFormProps {
+  onSubmit?: () => void;
+}
+
+const ContactForm = ({ onSubmit }: ContactFormProps) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,10 +21,13 @@ const ContactForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // For now, we'll use mailto to send the email
     const subject = encodeURIComponent(`Project Inquiry from ${formData.name}`);
     const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
     window.location.href = `mailto:faustinefransinci@gmail.com?subject=${subject}&body=${body}`;
+    
+    // Reset form
+    setFormData({ name: '', email: '', message: '' });
+    onSubmit?.();
   };
 
   return (

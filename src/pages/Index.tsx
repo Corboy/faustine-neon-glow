@@ -3,6 +3,8 @@ import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
 import About from '@/components/About';
+import CaseStudies from '@/components/CaseStudies';
+import TrustedBy from '@/components/TrustedBy';
 import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -26,11 +28,13 @@ const Index = () => {
         <main className="relative z-10">
           <Hero />
           <About />
-      <Services />
-      <Portfolio />
-      <Testimonials />
-      <Blog />
-      <Contact />
+          <Services />
+          <Portfolio />
+          <CaseStudies />
+          <TrustedBy />
+          <Testimonials />
+          <Blog />
+          <Contact />
         </main>
         <Footer />
         <FloatingWhatsApp />
