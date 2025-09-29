@@ -274,10 +274,29 @@ p {
   animation: parallaxFloat 15s ease-in-out infinite;
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling and cursor */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+body {
+  cursor: none;
+}
+
+/* Override cursor for inputs and interactive elements */
+input, textarea, select, button, a {
+  cursor: auto;
+}
+
+/* Magnetic effect base */
+.magnetic {
+  transition: transform 0.2s ease-out;
+}
+
+/* Interactive card 3D effect */
+.interactive-card {
+  transform-style: preserve-3d;
 }
 
 /* Smooth scroll animations */

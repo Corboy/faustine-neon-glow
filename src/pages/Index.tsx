@@ -9,14 +9,18 @@ import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
 import ParticleBackground from '@/components/ParticleBackground';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import CustomCursor from '@/components/CustomCursor';
+import SmoothScroll from '@/components/SmoothScroll';
 import Blog from '@/components/Blog';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
 const Index = () => {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-background relative">
+      <div className="min-h-screen bg-background relative cursor-none">
         <LoadingScreen />
+        <CustomCursor />
+        <SmoothScroll />
         <ParticleBackground />
         <Header />
         <main className="relative z-10">

@@ -3,6 +3,8 @@ import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import MagneticButton from '@/components/MagneticButton';
+import ParallaxText from '@/components/ParallaxText';
 
 const Hero = () => {
   const [currentRole, setCurrentRole] = useState(0);
@@ -65,14 +67,14 @@ const Hero = () => {
         }`}
       >
         <div className="max-w-4xl mx-auto slide-in-up">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            {t('hero.title')}{' '}
-            <span className="text-gradient bg-clip-text text-transparent">Faustine Fransinci</span>
-            <br />
-            <span className="text-2xl md:text-4xl lg:text-5xl text-muted-foreground">
-              — <span className="text-primary typing-cursor">{displayText}</span>
-            </span>
-          </h1>
+          <ParallaxText 
+            text={`${t('hero.title')} Faustine Fransinci`}
+            speed={0.3}
+            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-gradient bg-clip-text text-transparent"
+          />
+          <div className="text-2xl md:text-4xl lg:text-5xl text-muted-foreground mb-6">
+            — <span className="text-primary typing-cursor">{displayText}</span>
+          </div>
           
           <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-8 tracking-wide">
             {t('hero.subtitle')}
@@ -83,21 +85,20 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
-            <Button 
-              size="lg" 
+            <MagneticButton 
               className="text-lg px-8 py-4 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary/25"
+              strength={0.4}
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               {t('hero.hire')}
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
+            </MagneticButton>
+            <MagneticButton 
               className="text-lg px-8 py-4 rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 transform hover:scale-105 transition-all duration-300"
+              strength={0.3}
               onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
             >
               {t('hero.portfolio')}
-            </Button>
+            </MagneticButton>
           </div>
         </div>
         

@@ -2,6 +2,8 @@ import { Check, Palette, Play, Camera, Code, Image, MessageCircle, Info } from '
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import InteractiveCard from '@/components/InteractiveCard';
+import MagneticButton from '@/components/MagneticButton';
 
 const Services = () => {
   const { t } = useLanguage();
@@ -147,9 +149,9 @@ const Services = () => {
                 </h3>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {service.plans.map((plan, planIndex) => (
-                  <div
+                  <InteractiveCard
                     key={planIndex}
                     className={`card-spotify relative hover:scale-105 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 ${
                       plan.popular ? 'ring-2 ring-primary shadow-primary/20 animate-pulse' : 'hover:shadow-lg'
@@ -202,7 +204,7 @@ const Services = () => {
                     </ul>
 
                     <div className="flex gap-2">
-                      <button 
+                      <MagneticButton 
                         className={`flex-1 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 ${
                           plan.popular
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90'
@@ -214,18 +216,19 @@ const Services = () => {
                             ? 'border border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-background'
                             : 'border border-teal-500 text-teal-500 hover:bg-teal-500 hover:text-background'
                         }`}
+                        strength={0.3}
                       >
                         {plan.popular ? 'Get Started' : 'Book Now'}
-                      </button>
-                      <button
+                      </MagneticButton>
+                      <MagneticButton
                         onClick={handleWhatsApp}
                         className="py-3 px-4 rounded-lg border border-green-500 text-green-500 hover:bg-green-500 hover:text-background transition-all duration-300 hover:scale-105"
-                        title="Contact via WhatsApp"
+                        strength={0.2}
                       >
                         <MessageCircle className="w-5 h-5" />
-                      </button>
+                      </MagneticButton>
                     </div>
-                  </div>
+                  </InteractiveCard>
                 ))}
               </div>
             </div>
