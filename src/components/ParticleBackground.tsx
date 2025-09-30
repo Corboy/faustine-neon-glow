@@ -39,17 +39,47 @@ const ParticleBackground = () => {
       {particles.map((particle) => (
         <div
           key={particle.id}
-          className="absolute rounded-full particle-float opacity-20"
+          className="absolute particle-float opacity-20"
           style={{
             left: `${particle.x}%`,
             top: `${particle.y}%`,
             width: `${particle.size}px`,
             height: `${particle.size}px`,
-            backgroundColor: particle.color,
             animationDelay: `${particle.delay}s`,
           }}
-        />
+        >
+          {/* Geometric shapes with neon glow */}
+          {particle.id % 3 === 0 ? (
+            <div 
+              className="w-full h-full rounded-full" 
+              style={{ 
+                backgroundColor: particle.color,
+                boxShadow: `0 0 ${particle.size * 2}px ${particle.color}`
+              }} 
+            />
+          ) : particle.id % 3 === 1 ? (
+            <div 
+              className="w-full h-full rotate-45" 
+              style={{ 
+                backgroundColor: particle.color,
+                boxShadow: `0 0 ${particle.size * 2}px ${particle.color}`
+              }} 
+            />
+          ) : (
+            <div 
+              className="w-full h-full" 
+              style={{ 
+                background: `linear-gradient(135deg, ${particle.color}, transparent)`,
+                clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)',
+                boxShadow: `0 0 ${particle.size * 2}px ${particle.color}`
+              }} 
+            />
+          )}
+        </div>
       ))}
+      
+      {/* Additional 3D gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent animate-pulse" style={{ animationDuration: '8s' }} />
     </div>
   );
 };

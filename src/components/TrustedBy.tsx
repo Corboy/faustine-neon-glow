@@ -1,10 +1,15 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Award, Shield, Star, Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import khakiLogo from '@/assets/khaki-logo.png';
+import InteractiveCard from './InteractiveCard';
 
 const TrustedBy = () => {
   const { elementRef, isVisible } = useScrollAnimation();
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const clients = [
+    { name: "Khaki Media Pro Studio", logo: khakiLogo, isImage: true },
     { name: "TechCorp International", logo: "TC" },
     { name: "Safari Bank", logo: "SB" },
     { name: "Zanzibar Spice Co.", logo: "ZS" },
@@ -12,6 +17,13 @@ const TrustedBy = () => {
     { name: "Digital Solutions Ltd", logo: "DS" },
     { name: "Creative Agency Pro", logo: "CA" }
   ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % Math.ceil(clients.length / 3));
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [clients.length]);
 
   const achievements = [
     {
@@ -55,26 +67,63 @@ const TrustedBy = () => {
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mt-4"></div>
         </div>
 
-        {/* Client Logos */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-20">
-          {clients.map((client, index) => (
-            <div
-              key={index}
-              className={`group cursor-pointer transition-all duration-500 ${
-                isVisible ? 'animate-fade-in' : ''
-              }`}
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="card-spotify p-6 text-center hover:scale-105 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300">
-                <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform duration-300">
-                  {client.logo}
-                </div>
-                <div className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                  {client.name}
-                </div>
+        {/* Client Logos Carousel */}
+        <div className="relative mb-20 overflow-hidden">
+          <div 
+            className="flex transition-transform duration-700 ease-in-out gap-8"
+            style={{ 
+              transform: `translateX(-${currentSlide * 100}%)`,
+            }}
+          >
+            {clients.map((client, index) => (
+              <div
+                key={index}
+                className="min-w-[calc(50%-1rem)] md:min-w-[calc(33.333%-1.5rem)] lg:min-w-[calc(16.666%-1.75rem)] flex-shrink-0"
+              >
+                <InteractiveCard
+                  className={`group cursor-pointer transition-all duration-500 ${
+                    isVisible ? 'animate-fade-in' : ''
+                  }`}
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <div className="card-spotify p-6 text-center h-full">
+                    {client.isImage ? (
+                      <div className="w-20 h-20 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <img 
+                          src={client.logo} 
+                          alt={client.name}
+                          className="w-full h-full object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-300"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform duration-300">
+                        {client.logo}
+                      </div>
+                    )}
+                    <div className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                      {client.name}
+                    </div>
+                  </div>
+                </InteractiveCard>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          
+          {/* Carousel Indicators */}
+          <div className="flex justify-center gap-2 mt-8">
+            {Array.from({ length: Math.ceil(clients.length / 3) }).map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  currentSlide === index 
+                    ? 'bg-primary w-8' 
+                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Achievements & Certifications */}

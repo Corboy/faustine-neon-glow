@@ -67,21 +67,25 @@ const Hero = () => {
         }`}
       >
         <div className="max-w-4xl mx-auto slide-in-up">
-          <ParallaxText 
-            text={`${t('hero.title')} Faustine Fransinci`}
-            speed={0.3}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-gradient bg-clip-text text-transparent"
-          />
-          <div className="text-2xl md:text-4xl lg:text-5xl text-muted-foreground mb-6">
+          <div className="relative">
+            <ParallaxText 
+              text={`${t('hero.title')} Faustine Fransinci`}
+              speed={0.3}
+              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-gradient bg-clip-text text-transparent animate-float"
+            />
+            <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 blur-3xl animate-pulse -z-10" style={{ animationDuration: '3s' }} />
+          </div>
+          
+          <div className="text-2xl md:text-4xl lg:text-5xl text-muted-foreground mb-6 animate-fade-in" style={{ animationDelay: '0.2s' }}>
             — <span className="text-primary typing-cursor">{displayText}</span>
           </div>
           
-          <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-4 tracking-wide">
+          <h2 className="text-xl md:text-2xl font-semibold text-muted-foreground mb-4 tracking-wide animate-fade-in" style={{ animationDelay: '0.4s' }}>
             {t('hero.subtitle')}
           </h2>
           
           {/* Global tagline */}
-          <div className="text-lg md:text-xl text-muted-foreground/80 mb-8 font-medium max-w-3xl mx-auto">
+          <div className="text-lg md:text-xl text-muted-foreground/80 mb-8 font-medium max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: '0.6s' }}>
             Helping brands stand out worldwide through design & technology
           </div>
           
@@ -89,20 +93,23 @@ const Hero = () => {
             {t('hero.description')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16 animate-fade-in" style={{ animationDelay: '0.8s' }}>
             <MagneticButton 
-              className="text-xl px-12 py-6 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transform hover:scale-110 transition-all duration-500 shadow-2xl hover:shadow-3xl hover:shadow-primary/30 font-bold uppercase tracking-wide"
+              className="relative group text-xl px-12 py-6 rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 transform hover:scale-110 transition-all duration-500 shadow-2xl hover:shadow-3xl hover:shadow-primary/30 font-bold uppercase tracking-wide overflow-hidden"
               strength={0.5}
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              {t('hero.hire')}
+              <span className="relative z-10">{t('hero.hire')}</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent blur-lg opacity-50 group-hover:opacity-75 transition-opacity duration-500 -z-10" />
             </MagneticButton>
             <MagneticButton 
-              className="text-xl px-12 py-6 rounded-full border-3 border-primary/50 hover:border-primary hover:bg-primary/20 transform hover:scale-110 transition-all duration-500 shadow-lg hover:shadow-2xl hover:shadow-primary/20 font-bold uppercase tracking-wide backdrop-blur-sm"
+              className="relative group text-xl px-12 py-6 rounded-full border-3 border-primary/50 hover:border-primary hover:bg-primary/20 transform hover:scale-110 transition-all duration-500 shadow-lg hover:shadow-2xl hover:shadow-primary/20 font-bold uppercase tracking-wide backdrop-blur-sm overflow-hidden"
               strength={0.4}
               onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              {t('hero.portfolio')}
+              <span className="relative z-10">{t('hero.portfolio')}</span>
+              <div className="absolute inset-0 bg-primary/10 scale-0 group-hover:scale-100 transition-transform duration-500 rounded-full" />
             </MagneticButton>
           </div>
         </div>
