@@ -16,11 +16,11 @@ const translations = {
     'nav.testimonials': 'Testimonials',
     
     // Hero
-    'hero.title': "Hi, I'm Faustine Fransinci —",
-    'hero.subtitle': 'Faustine Fransinci | Creative Professional',
-    'hero.description': 'Transforming ideas into stunning visual experiences through innovative design, motion graphics, and web development.',
-    'hero.hire': 'Hire Me',
-    'hero.portfolio': 'See Portfolio',
+    'hero.title': "Hi, I'm Faustine Fransinci",
+    'hero.subtitle': 'Livestream Engineer | Media Production | IT & Graphics Specialist',
+    'hero.description': 'Helping brands stand out worldwide through design & technology',
+    'hero.hire': 'Work With Me',
+    'hero.portfolio': 'Get a Quote',
     
     // About
     'about.title': 'About Me',
@@ -66,11 +66,11 @@ const translations = {
     'nav.testimonials': 'Maoni',
     
     // Hero
-    'hero.title': "Hujambo, Mimi ni Faustine Fransinci —",
-    'hero.subtitle': 'Faustine Fransinci | Mtaalamu wa Ubunifu',
-    'hero.description': 'Kubadilisha mawazo kuwa uzoefu wa kuona kupendeza kupitia muundo wa ubunifu, graphics za mwendo, na ukuzaji wa tovuti.',
-    'hero.hire': 'Niajiri',
-    'hero.portfolio': 'Ona Kazi',
+    'hero.title': "Hujambo, Mimi ni Faustine Fransinci",
+    'hero.subtitle': 'Mhandisi wa Mtiririko wa Moja kwa Moja | Uzalishaji wa Media | Mtaalamu wa IT & Graphics',
+    'hero.description': 'Kusaidia biashara kujitofautisha ulimwenguni kote kupitia muundo na teknolojia',
+    'hero.hire': 'Fanya Kazi Nami',
+    'hero.portfolio': 'Pata Nukuu',
     
     // About
     'about.title': 'Kuhusu Mimi',

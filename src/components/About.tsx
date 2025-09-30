@@ -74,14 +74,18 @@ const About = () => {
                 {t('about.description')}
               </p>
 
-              <div className="grid grid-cols-2 gap-4 pt-4">
-                <div className="text-center p-4 card-spotify">
-                  <div className="text-2xl font-bold text-primary mb-1">50+</div>
-                  <div className="text-sm text-muted-foreground">Projects Completed</div>
+              <div className="grid grid-cols-3 gap-4 pt-6">
+                <div className="text-center p-5 card-spotify group hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="text-3xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform">5+</div>
+                  <div className="text-sm text-muted-foreground font-medium">Years Experience</div>
                 </div>
-                <div className="text-center p-4 card-spotify">
-                  <div className="text-2xl font-bold text-primary mb-1">5+</div>
-                  <div className="text-sm text-muted-foreground">Years Experience</div>
+                <div className="text-center p-5 card-spotify group hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="text-3xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform">100+</div>
+                  <div className="text-sm text-muted-foreground font-medium">Projects Completed</div>
+                </div>
+                <div className="text-center p-5 card-spotify group hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="text-3xl font-bold text-green-500 mb-2 group-hover:scale-110 transition-transform">50+</div>
+                  <div className="text-sm text-muted-foreground font-medium">Clients Served</div>
                 </div>
               </div>
             </div>

@@ -10,6 +10,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
 import ParticleBackground from '@/components/ParticleBackground';
+import WaterBackground from '@/components/WaterBackground';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
@@ -23,6 +24,7 @@ const Index = () => {
         <LoadingScreen />
         <CustomCursor />
         <SmoothScroll />
+        <WaterBackground />
         <ParticleBackground />
         <Header />
         <main className="relative z-10">
