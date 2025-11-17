@@ -69,7 +69,7 @@ const Hero = () => {
         <div className="max-w-4xl mx-auto slide-in-up">
           <div className="relative">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-gradient bg-clip-text text-transparent animate-float">
-              Hi, I'm Faustine Fransinci
+              Hi, I'm <span className="text-gradient">Faustine Fransinci</span>
             </h1>
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 blur-3xl animate-pulse -z-10" style={{ animationDuration: '3s' }} />
           </div>

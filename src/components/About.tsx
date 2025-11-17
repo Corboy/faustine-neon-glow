@@ -2,6 +2,8 @@ import { useState } from 'react';
 import profileFaustine from '@/assets/profile-faustine.jpg';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { Button } from '@/components/ui/button';
+import { Download } from 'lucide-react';
 
 const About = () => {
   const { t } = useLanguage();
@@ -16,6 +18,10 @@ const About = () => {
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % profileImages.length);
+  };
+
+  const handleDownloadCV = () => {
+    window.open('/Faustine_Fransinci_CV.pdf', '_blank');
   };
 
   return (
@@ -88,6 +94,11 @@ const About = () => {
                   <div className="text-sm text-muted-foreground font-medium">Clients Served</div>
                 </div>
               </div>
+
+              <Button onClick={handleDownloadCV} className="w-full mt-6" size="lg">
+                <Download className="w-4 h-4 mr-2" />
+                Download CV
+              </Button>
             </div>
           </div>
         </div>

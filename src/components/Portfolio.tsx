@@ -1,69 +1,72 @@
-import { useState } from 'react';
-import portfolioLogo from '@/assets/portfolio-logo.jpg';
-import portfolioPoster from '@/assets/portfolio-poster.jpg';
-import portfolioColor from '@/assets/portfolio-color.jpg';
-import portfolioAnimation from '@/assets/portfolio-animation.jpg';
-import portfolioWebsite from '@/assets/portfolio-website.jpg';
-import portfolioLivestream from '@/assets/portfolio-livestream.jpg';
+import { useState, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import PortfolioFilter from './PortfolioFilter';
 import PortfolioLightbox from './PortfolioLightbox';
 import CTASection from './CTASection';
 import InteractiveCard from './InteractiveCard';
 
+interface PortfolioProject {
+  id: string;
+  title: string;
+  description: string | null;
+  category: string;
+  image_url: string | null;
+  project_link: string | null;
+  client_name: string | null;
+  tools_used: string[] | null;
+  results: string | null;
+  featured: boolean;
+}
+
 const Portfolio = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [projects, setProjects] = useState<PortfolioProject[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const projects = [
-    {
-      id: 1,
-      title: 'Brand Identity Design',
-      category: 'Logo Design',
-      image: portfolioLogo,
-    },
-    {
-      id: 2,
-      title: 'Movie Poster Design',
-      category: 'Graphic Design',
-      image: portfolioPoster,
-    },
-    {
-      id: 3,
-      title: 'Cinematic Color Grading',
-      category: 'Color Grading',
-      image: portfolioColor,
-    },
-    {
-      id: 4,
-      title: 'Motion Graphics Animation',
-      category: 'Animation',
-      image: portfolioAnimation,
-    },
-    {
-      id: 5,
-      title: 'Responsive Web Design',
-      category: 'Web Development',
-      image: portfolioWebsite,
-    },
-    {
-      id: 6,
-      title: 'Live Streaming Setup',
-      category: 'Livestream',
-      image: portfolioLivestream,
-    },
-  ];
+  useEffect(() => {
+    fetchProjects();
+  }, []);
 
-  const categories = ['All', 'Logo Design', 'Graphic Design', 'Color Grading', 'Animation', 'Web Development', 'Livestream'];
-  
-  const filteredProjects = activeCategory === 'All' 
-    ? projects 
-    : projects.filter(project => project.category === activeCategory);
+  const fetchProjects = async () => {
+    const { data, error } = await supabase
+      .from('portfolio_projects')
+      .select('*')
+      .order('created_at', { ascending: false });
 
-  const openLightbox = (index: number) => {
+    if (!error && data) {
+      setProjects(data);
+    }
+    setIsLoading(false);
+  };
+
+  const filteredProjects = activeCategory === 'All'
+    ? projects
+    : projects.filter(p => p.category === activeCategory);
+
+  const categories = ['All', ...Array.from(new Set(projects.map(p => p.category)))];
+
+  const handleProjectClick = (index: number) => {
     setLightboxIndex(index);
     setLightboxOpen(true);
   };
+
+
+  if (isLoading) {
+    return (
+      <section id="portfolio" className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <span className="text-gradient">Portfolio</span>
+            </h2>
+            <p className="text-muted-foreground">Loading projects...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="portfolio" className="py-20">
@@ -73,7 +76,7 @@ const Portfolio = () => {
             Featured <span className="text-gradient">Portfolio</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-readable">
-            A showcase of creative projects across different disciplines
+            Explore my recent work across various creative disciplines
           </p>
         </div>
 
@@ -91,52 +94,30 @@ const Portfolio = () => {
               style={{ animationDelay: `${index * 0.1}s` }}
               intensity={20}
             >
-              <div onClick={() => openLightbox(index)}>
+              <div onClick={() => handleProjectClick(index)}>
                 <div className="aspect-video overflow-hidden relative rounded-[var(--radius)]">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:brightness-110"
-                  />
-                  
-                  {/* Play icon for animation/video projects */}
-                  {(project.category === 'Animation' || project.category === 'Livestream') && (
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="w-16 h-16 bg-primary/80 rounded-full flex items-center justify-center backdrop-blur-sm">
-                        <div className="w-0 h-0 border-l-[10px] border-l-primary-foreground border-y-[6px] border-y-transparent ml-1"></div>
-                      </div>
+                  {project.image_url ? (
+                    <img
+                      src={project.image_url}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:brightness-110"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-muted flex items-center justify-center">
+                      <span className="text-muted-foreground">No image</span>
                     </div>
                   )}
                   
-                  {/* 3D Glow Effect */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
-                    style={{ 
-                      boxShadow: 'inset 0 0 30px hsl(var(--primary) / 0.3), 0 0 20px hsl(var(--primary) / 0.2)' 
-                    }} 
-                  />
-                </div>
-                
-                {/* Enhanced overlay with better gradients */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <h3 className="text-xl font-bold text-foreground mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      {project.title}
-                    </h3>
-                    <p className="text-primary font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
-                      {project.category}
-                    </p>
-                    <div className="w-12 h-1 bg-primary mt-3 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 delay-150"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300">
+                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white space-y-2">
+                      <h3 className="text-2xl font-bold tracking-tight">{project.title}</h3>
+                      <p className="text-sm text-white/80 uppercase tracking-wider">{project.category}</p>
+                      {project.description && (
+                        <p className="text-sm line-clamp-2 text-white/90">{project.description}</p>
+                      )}
+                    </div>
                   </div>
                 </div>
-
-                {/* Enhanced glow effect with color variations */}
-                <div className={`absolute inset-0 rounded-[var(--radius)] ring-0 group-hover:ring-2 transition-all duration-300 ${
-                  project.category === 'Logo Design' ? 'group-hover:ring-green-500/50 group-hover:shadow-lg group-hover:shadow-green-500/20' :
-                  project.category === 'Animation' ? 'group-hover:ring-blue-500/50 group-hover:shadow-lg group-hover:shadow-blue-500/20' :
-                  project.category === 'Color Grading' ? 'group-hover:ring-purple-500/50 group-hover:shadow-lg group-hover:shadow-purple-500/20' :
-                  project.category === 'Web Development' ? 'group-hover:ring-teal-500/50 group-hover:shadow-lg group-hover:shadow-teal-500/20' :
-                  'group-hover:ring-primary/50 group-hover:shadow-lg group-hover:shadow-primary/20'
-                }`}></div>
               </div>
             </InteractiveCard>
           ))}
@@ -148,10 +129,21 @@ const Portfolio = () => {
         />
 
         <PortfolioLightbox 
-          projects={filteredProjects}
+          projects={filteredProjects.map(p => ({
+            id: p.id,
+            title: p.title,
+            category: p.category,
+            image: p.image_url || '',
+            description: p.description || undefined,
+            client: p.client_name || undefined,
+            tools: p.tools_used || undefined,
+            results: p.results || undefined,
+            link: p.project_link || undefined,
+          }))}
           currentIndex={lightboxIndex}
           isOpen={lightboxOpen}
           onClose={() => setLightboxOpen(false)}
+          onNavigate={setLightboxIndex}
         />
       </div>
     </section>
