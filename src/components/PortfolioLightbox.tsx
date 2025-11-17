@@ -2,10 +2,15 @@ import { useState } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Project {
-  id: number;
+  id: string | number;
   title: string;
   category: string;
   image: string;
+  description?: string;
+  client?: string;
+  tools?: string[];
+  results?: string;
+  link?: string;
 }
 
 interface PortfolioLightboxProps {
@@ -13,17 +18,22 @@ interface PortfolioLightboxProps {
   currentIndex: number;
   isOpen: boolean;
   onClose: () => void;
+  onNavigate: (index: number) => void;
 }
 
-const PortfolioLightbox = ({ projects, currentIndex, isOpen, onClose }: PortfolioLightboxProps) => {
+const PortfolioLightbox = ({ projects, currentIndex, isOpen, onClose, onNavigate }: PortfolioLightboxProps) => {
   const [current, setCurrent] = useState(currentIndex);
 
   const nextImage = () => {
-    setCurrent((prev) => (prev + 1) % projects.length);
+    const newIndex = (current + 1) % projects.length;
+    setCurrent(newIndex);
+    onNavigate(newIndex);
   };
 
   const prevImage = () => {
-    setCurrent((prev) => (prev - 1 + projects.length) % projects.length);
+    const newIndex = (current - 1 + projects.length) % projects.length;
+    setCurrent(newIndex);
+    onNavigate(newIndex);
   };
 
   if (!isOpen) return null;
