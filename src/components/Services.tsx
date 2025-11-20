@@ -9,10 +9,8 @@ const Services = () => {
   const { t } = useLanguage();
   const { elementRef, isVisible } = useScrollAnimation();
 
-  const handleWhatsApp = (planName: string, price: string) => {
-    const message = `Hello Faustine, I would like to purchase the ${planName} costing ${price}.`;
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/255752753116?text=${encodedMessage}`, '_blank');
+  const handleWhatsApp = () => {
+    window.open('https://wa.me/255757123456?text=Hello%20Faustine%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20you.', '_blank');
   };
 
   const services = [
@@ -223,7 +221,7 @@ const Services = () => {
                         {plan.popular ? 'Get Started' : 'Book Now'}
                       </MagneticButton>
                       <MagneticButton
-                        onClick={() => handleWhatsApp(plan.name, plan.price)}
+                        onClick={handleWhatsApp}
                         className="py-3 px-4 rounded-lg border border-green-500 text-green-500 hover:bg-green-500 hover:text-background transition-all duration-300 hover:scale-105"
                         strength={0.2}
                       >
