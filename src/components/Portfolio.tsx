@@ -142,10 +142,6 @@ const Portfolio = () => {
           ))}
         </div>
 
-        <CTASection 
-          title="Ready to Start Your Next Project?"
-          subtitle="Let's work together to bring your creative vision to life with professional design and development services."
-        />
 
         <PortfolioLightbox 
           projects={filteredProjects}

@@ -15,6 +15,7 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import CustomCursor from '@/components/CustomCursor';
 import SmoothScroll from '@/components/SmoothScroll';
 import Blog from '@/components/Blog';
+import CTASection from '@/components/CTASection';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
 const Index = () => {
@@ -36,6 +37,7 @@ const Index = () => {
           <TrustedBy />
           <Testimonials />
           <Blog />
+          <CTASection />
           <Contact />
         </main>
         <Footer />

@@ -1,5 +1,5 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { Award, Shield, Star, Globe } from 'lucide-react';
+import { Award, Shield, Star, Globe, Building2, Landmark, Package, Radio, Smartphone, Palette, Monitor } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import khakiLogo from '@/assets/khaki-logo.png';
 import InteractiveCard from './InteractiveCard';
@@ -10,12 +10,12 @@ const TrustedBy = () => {
 
   const clients = [
     { name: "Khaki Media Pro Studio", logo: khakiLogo, isImage: true },
-    { name: "TechCorp International", logo: "TC" },
-    { name: "Safari Bank", logo: "SB" },
-    { name: "Zanzibar Spice Co.", logo: "ZS" },
-    { name: "East Africa Media", logo: "EA" },
-    { name: "Digital Solutions Ltd", logo: "DS" },
-    { name: "Creative Agency Pro", logo: "CA" }
+    { name: "TechCorp International", icon: Building2 },
+    { name: "Safari Bank", icon: Landmark },
+    { name: "Zanzibar Spice Co.", icon: Package },
+    { name: "East Africa Media", icon: Radio },
+    { name: "Digital Solutions Ltd", icon: Monitor },
+    { name: "Creative Agency Pro", icon: Palette }
   ];
 
   useEffect(() => {
@@ -95,11 +95,11 @@ const TrustedBy = () => {
                           className="w-full h-full object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-300"
                         />
                       </div>
-                    ) : (
-                      <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform duration-300">
-                        {client.logo}
+                    ) : client.icon ? (
+                      <div className="w-16 h-16 mx-auto mb-3 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <client.icon className="w-8 h-8 text-white" />
                       </div>
-                    )}
+                    ) : null}
                     <div className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
                       {client.name}
                     </div>
