@@ -202,10 +202,6 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <CTASection 
-          title="Join Our Satisfied Clients"
-          subtitle="Ready to experience exceptional creative services? Let's discuss your project and bring your vision to life."
-        />
 
         {/* Background decoration */}
         <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
