@@ -1,73 +1,32 @@
-# Welcome to your Lovable project
+# Faustine Neon Glow
 
-## Project info
+Faustine Neon Glow is a creative-services portfolio for a designer and web developer in Dar es Salaam. It showcases logo design, color grading, motion graphics, web work, and livestream services through service pages, portfolio work, and case studies. The public site does not require an account; the separate auth and admin screens use Supabase.
 
-**URL**: https://lovable.dev/projects/89cd5446-0d72-40b6-b12f-07fe5fe485e4
+## Run locally
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/89cd5446-0d72-40b6-b12f-07fe5fe485e4) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Use Node.js 22 and npm. Create a development Supabase project or use an approved test project. Copy `.env.example` to `.env.local` and fill in the project URL and **publishable** key. A Vite environment variable is visible to browsers; do not put a database service-role key in it.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open http://localhost:8080. Open `/auth` for the authentication UI and `/admin` for the site’s admin interface. Authentication requires a configured test project and an authorized account. The generated database types describe the client’s expected schema; this checkout does not include a complete SQL migration set for provisioning an equivalent database.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Where to make changes
 
-**Use GitHub Codespaces**
+- `src/pages/Index.tsx` assembles the landing page and its services, portfolio, case studies, testimonials, blog, and contact sections.
+- `src/components/` contains the page sections, interface elements, and visual effects. `src/contexts/LanguageContext.tsx` holds the language context.
+- `src/integrations/supabase/` contains the typed browser client and generated schema types.
+- `src/assets/` has portfolio media. `public/` contains static browser assets.
+- `COPPPILLOT/faustine-neon-glow/` is a separate prototype, not the entry point for the root app.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Checks and preview
 
-## What technologies are used for this project?
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/89cd5446-0d72-40b6-b12f-07fe5fe485e4) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The Vite production output is `dist/`. A static host needs a fallback to `index.html` for browser routes. Check the landing page, mobile navigation, and direct visits to `/auth` and `/admin` with test credentials before deployment.
